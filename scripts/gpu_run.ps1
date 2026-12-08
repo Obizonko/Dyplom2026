@@ -9,8 +9,10 @@ param(
     [ValidateSet("check", "s08", "xlmr", "all")] [string]$Stage = "check",
     [int]$Seeds = 5,
     [int]$XlmrSeeds = 3,
-    [int]$XlmrPerm = 20,
-    [int]$BatchSize = 32,
+    [int]$XlmrPerm = 5,      # преєстрація 11.2: 5 перестановок замість 20
+    [int]$XlmrP2Seeds = 1,   # преєстрація 11.2: P2 з одним seed
+    [int]$GnnBatch = 512,    # преєстрація 11.2: партія GNN 512 (на 6 ГБ VRAM)
+    [int]$BatchSize = 16,
     [switch]$Unfreeze  # XLM-R: навчати й словникові ембединги (лише якщо GPU має від 12 ГБ; на 6 ГБ не вміщається)
 )
 $ErrorActionPreference = "Stop"
@@ -58,16 +60,17 @@ if ($Stage -in @("s08", "all")) {
     # R-GCN і HGT з текстом і без; 5 seed; P1. Перші 20 одиниць контролю: перемішані мітки для sage_full.
     $variants = "sage_full,sage_nosem,sage_sem975,sage_sem990,sage_nofwd,sage_nocopub,sage_notext,rgcn_full,rgcn_notext,hgt_full,hgt_notext"
     Run-Step "S8 v1.1: GNN, P1, $Seeds seed, 20 перестановок" @("scripts\s08_run.py", "--v11", "--variants", $variants, "--protocols", "P1",
-        "--seeds", "$Seeds", "--n-perm", "20", "--out", "results\v11\08_gnn") "logs\v11_s08.log" 5
+        "--seeds", "$Seeds", "--n-perm", "20", "--batch-size", "$GnnBatch", "--out", "results\v11\08_gnn") "logs\v11_s08.log" 5
 }
 
 if ($Stage -in @("xlmr", "all")) {
-    # Пріоритет 2. XLM-R base за v1.1 (ваги пулу у втраті), P1 і P2, 3 seed, 3 епохи; контроль: XlmrPerm перестановок по 1 епосі.
+    # Пріоритет 2. XLM-R base за v1.1 (ваги пулу у втраті), 3 епохи; бюджет за преєстрацією 11.2: P1 3 seed, P2 1 seed, XlmrPerm перестановок по 1 епосі.
     # TF-IDF і bge-m3 у тій самій папці вже пораховані й будуть пропущені.
-    $xa = @("scripts\s06_train.py", "--raw-dir", "data\raw", "--splits-dir", "splits", "--emb-dir", "data\interim\embeddings",
-        "--out", "results\v11\06_text", "--models", "xlmr", "--protocols", "P1,P2", "--xlmr-protocols", "P1,P2", "--seeds", "$XlmrSeeds",
-        "--epochs", "3", "--batch-size", "$BatchSize", "--v11", "--n-perm", "20", "--xlmr-perm", "$XlmrPerm")
-    if ($Unfreeze) { $xa += "--unfreeze-embeddings" }
-    Run-Step "S6 v1.1: XLM-R" $xa "logs\v11_xlmr.log" 8
+    $common = @("scripts\s06_train.py", "--raw-dir", "data\raw", "--splits-dir", "splits", "--emb-dir", "data\interim\embeddings",
+        "--out", "results\v11\06_text", "--models", "xlmr", "--epochs", "3", "--batch-size", "$BatchSize", "--v11", "--n-perm", "20")
+    if ($Unfreeze) { $common += "--unfreeze-embeddings" }
+    # P1: основні seed і перестановки; потім P2 (без перестановок, вони лише для P1)
+    Run-Step "S6 v1.1: XLM-R, P1" ($common + @("--protocols", "P1", "--xlmr-protocols", "P1", "--seeds", "$XlmrSeeds", "--xlmr-perm", "$XlmrPerm")) "logs\v11_xlmr.log" 8
+    Run-Step "S6 v1.1: XLM-R, P2" ($common + @("--protocols", "P2", "--xlmr-protocols", "P2", "--seeds", "$XlmrP2Seeds")) "logs\v11_xlmr_p2.log" 8
 }
 Write-Host "Готово. Прогрес: python -I scripts\progress_page.py, далі відкрийте reports\progress.html"

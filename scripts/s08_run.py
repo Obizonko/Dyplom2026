@@ -51,6 +51,7 @@ def main(argv=None) -> int:
     ap.add_argument("--seeds", type=int, default=3)
     ap.add_argument("--epochs", type=int, default=12)
     ap.add_argument("--hidden", type=int, default=128)
+    ap.add_argument("--batch-size", type=int, default=2048, help="партія вузлів-цілей NeighborLoader (2048 у швидкому режимі; на 6 ГБ VRAM повний граф з 5 типами ребер потребує меншої)")
     ap.add_argument("--sanity", action="store_true")
     ap.add_argument("--arch", default="sage", choices=["sage", "rgcn", "hgt"], help="для --sanity")
     ap.add_argument("--variants", default="gnn_sage,gnn_sage_notext",
@@ -169,7 +170,7 @@ def main(argv=None) -> int:
                         w_all = np.zeros(len(keys), dtype=np.float32)
                         w_all[ti] = tr["weight"].to_numpy()
                     r = gnn.train_gnn(data, y, ti[m_tr.to_numpy()], ti[m_va.to_numpy()], {"test": te_idx}, seed=sd, epochs=args.epochs, hidden=args.hidden, arch=sp["arch"],
-                                      w_all=w_all)
+                                      w_all=w_all, batch_size=args.batch_size)
                     ids, p = r["probs"]["test"]
                     pm_ = pd.Series(p, index=ids).loc[te_idx].to_numpy()
                     preds.append(pd.DataFrame({"protocol": pr, "fold": s["fold"], "model": name, "seed": sd, "channel_id": te["channel_id"].to_numpy(),
