@@ -22,8 +22,10 @@ JOBS = [
      "expect": {"lgbm_graph": 15, "lgbm_graph_noprior": 15, "lgbm_emb": 15, "lgbm_both": 15, "lgbm_graph_shuf": 20, "lgbm_both_shuf": 20,
                 "lgbm_both_rewired": 1}},
     {"id": "s08", "name": "S8: GNN (v1.1, GPU)", "dir": "results/v11/08_gnn", "log": "logs/v11_s08.log",
-     "expect": {**{v: 5 for v in ("sage_full", "sage_nosem", "sage_sem975", "sage_sem990", "sage_nofwd", "sage_nocopub", "sage_notext",
-                                   "rgcn_full", "rgcn_notext", "hgt_full", "hgt_notext")}, "sage_full_shuf": 20}},
+     "expect": {**{v: 5 for v in ("sage_full", "sage_nosem", "sage_sem975", "sage_sem990", "sage_nofwd", "sage_nocopub", "sage_notext")},
+                **{v: 3 for v in ("rgcn_full", "rgcn_notext", "hgt_full", "hgt_notext")}, "sage_full_shuf": 20}},
+    {"id": "s09", "name": "S9: гейтований гібрид (v1.1, GPU)", "dir": "results/v11/09_fusion", "log": "logs/v11_s09.log",
+     "expect": {**{v: 5 for v in ("gate_full", "gate_nosem", "gate_nofwd", "gate_nocopub", "gate_notext", "concat_full", "stack_full")}, "gate_full_shuf": 5}},
     {"id": "xlmr", "name": "XLM-R (v1.1, GPU)", "dir": "results/v11/06_text", "log": "logs/v11_xlmr.log", "expect": {"xlmr": 4, "xlmr_shuf": 5}},
     {"id": "eval", "name": "Оцінка S6-S7 на золотих (v1.1)", "dir": "results/v11/eval", "log": None, "expect": {"run.json": 1}},
 ]
@@ -34,7 +36,9 @@ LABELS = {"sage_full": "GraphSAGE, повна модель", "sage_nosem": "бе
           "tfidf": "TF-IDF + LogReg", "bge_lr": "bge-m3 + LogReg", "tfidf_shuf": "TF-IDF, перестановки міток", "bge_lr_shuf": "bge-m3, перестановки міток",
           "lgbm_graph": "лише граф", "lgbm_graph_noprior": "граф без пріору", "lgbm_emb": "ембединги", "lgbm_both": "ембединги + граф",
           "lgbm_graph_shuf": "граф, перестановки", "lgbm_both_shuf": "ембединги + граф, перестановки", "lgbm_both_rewired": "перезв'язана мережа",
-          "run.json": "метрики, H1, контролі"}
+          "gate_full": "гейт, повна модель", "gate_nosem": "гейт без семантичних ребер", "gate_nofwd": "гейт без форвардів",
+          "gate_nocopub": "гейт без co_publication", "gate_notext": "гейт, вузли без тексту", "concat_full": "конкатенація", "stack_full": "stacking",
+          "gate_full_shuf": "гейт, перестановки", "run.json": "метрики, H1, контролі"}
 
 # Етапи плану: (етап, стан, примітка). Стан: done, active, partial, todo
 STAGES = [
@@ -43,10 +47,10 @@ STAGES = [
     ("S6: TF-IDF і bge-m3 + LogReg за v1.1", "done", "reports/v11_s06_s07.md"),
     ("S7: LightGBM за v1.1", "done", "H1: критерій не виконано"),
     ("S6: XLM-R", "todo", "GPU: scripts/gpu_run.ps1 -Stage xlmr, plan/GPU_ETAPY.md"),
-    ("S8: GNN з co_publication, H2", "todo", "GPU: scripts/gpu_run.ps1 -Stage s08"),
+    ("S8: GNN з co_publication, H2", "active", "GPU: scripts/gpu_run.ps1 -Stage s08 (запущено 08.12)"),
     ("LLM-компаратор zero-shot", "todo", "потрібне рішення щодо API"),
-    ("S9: гейтований гібрид і абляції", "todo", ""),
-    ("S10: кластери і каскади, H3", "todo", ""),
+    ("S9: гейтований гібрид і абляції", "todo", "код і тести готові, перенавчання на 32 прикладах пройдено; запуск після S8 і XLM-R"),
+    ("S10: кластери і каскади, H3", "active", "CPU, запущено 08.12 (UMAP)"),
     ("S11: зведені таблиці, розбір помилок", "todo", ""),
     ("S12: прототип на фінальних прогнозах", "partial", "є версія на швидкому режимі"),
     ("S14: текст диплома", "todo", ""),
