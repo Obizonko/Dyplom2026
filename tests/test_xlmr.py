@@ -97,3 +97,12 @@ def test_fine_tune_tiny_model_if_torch_available():
                         model_factory=factory, device="cpu", log=lambda *_: None, w_train=w_tr, w_valid=w_va)
     assert r2["weighted"] and not r["weighted"]
     assert r2["valid_macro_f1"] > 0.8 and np.isfinite(r2["probs"]["gold"]).all()
+
+
+def test_cpu_word_embeddings_same_rows_as_embedding():
+    torch = pytest.importorskip("torch")
+    emb = torch.nn.Embedding(50, 8, padding_idx=1)
+    ids = torch.tensor([[0, 5, 1, 49], [7, 7, 2, 1]])
+    cpu = xlmr.cpu_word_embeddings(emb, torch.device("cpu"))
+    assert torch.equal(cpu(ids), emb(ids))
+    assert list(cpu.parameters()) == []  # матриця не параметр модуля: model.to(device) її не переносить

@@ -18,10 +18,22 @@ $py = ".venv\Scripts\python.exe"
 $env:PYTHONIOENCODING = "utf-8"
 New-Item -ItemType Directory -Force logs | Out-Null
 
-function Run-Step([string]$name, [string[]]$pyArgs, [string]$log) {
+function Run-Step([string]$name, [string[]]$pyArgs, [string]$log, [int]$retries = 0) {
     Write-Host "[$(Get-Date -Format HH:mm:ss)] $name -> $log"
-    & $py -I @pyArgs *> $log
-    if ($LASTEXITCODE -ne 0) { throw "$name завершився з кодом $LASTEXITCODE, див. $log" }
+    # Перенаправлення через cmd: у Windows PowerShell 5.1 `*>` пише UTF-16, а будь-який рядок у stderr (наприклад UserWarning від torch)
+    # разом з $ErrorActionPreference = "Stop" обривав скрипт. Тут stdout і stderr йдуть у UTF-8 файл як є.
+    $cmdline = "$py -I " + ($pyArgs -join " ") + " > $log 2>&1"  # шляхи відносні, без пробілів
+    for ($try = 0; $try -le $retries; $try++) {
+        if ($try -gt 0) {
+            # Нестача оперативної пам'яті на ноутбуці інколи валить CUDA посеред прогону; готові одиниці пропускаються, тож повтор безпечний.
+            Write-Host "[$(Get-Date -Format HH:mm:ss)] повтор $try з $retries після помилки, пауза 30 с"
+            Copy-Item $log ($log -replace "\.log$", ".fail$try.log") -Force
+            Start-Sleep -Seconds 30
+        }
+        & cmd.exe /c $cmdline
+        if ($LASTEXITCODE -eq 0) { return }
+    }
+    throw "$name завершився з кодом $LASTEXITCODE, див. $log"
 }
 
 if ($Stage -in @("check", "all")) {
@@ -46,7 +58,7 @@ if ($Stage -in @("s08", "all")) {
     # R-GCN і HGT з текстом і без; 5 seed; P1. Перші 20 одиниць контролю: перемішані мітки для sage_full.
     $variants = "sage_full,sage_nosem,sage_sem975,sage_sem990,sage_nofwd,sage_nocopub,sage_notext,rgcn_full,rgcn_notext,hgt_full,hgt_notext"
     Run-Step "S8 v1.1: GNN, P1, $Seeds seed, 20 перестановок" @("scripts\s08_run.py", "--v11", "--variants", $variants, "--protocols", "P1",
-        "--seeds", "$Seeds", "--n-perm", "20", "--out", "results\v11\08_gnn") "logs\v11_s08.log"
+        "--seeds", "$Seeds", "--n-perm", "20", "--out", "results\v11\08_gnn") "logs\v11_s08.log" 5
 }
 
 if ($Stage -in @("xlmr", "all")) {
@@ -56,6 +68,6 @@ if ($Stage -in @("xlmr", "all")) {
         "--out", "results\v11\06_text", "--models", "xlmr", "--protocols", "P1,P2", "--xlmr-protocols", "P1,P2", "--seeds", "$XlmrSeeds",
         "--epochs", "3", "--batch-size", "$BatchSize", "--v11", "--n-perm", "20", "--xlmr-perm", "$XlmrPerm")
     if ($Unfreeze) { $xa += "--unfreeze-embeddings" }
-    Run-Step "S6 v1.1: XLM-R" $xa "logs\v11_xlmr.log"
+    Run-Step "S6 v1.1: XLM-R" $xa "logs\v11_xlmr.log" 8
 }
 Write-Host "Готово. Прогрес: python -I scripts\progress_page.py, далі відкрийте reports\progress.html"

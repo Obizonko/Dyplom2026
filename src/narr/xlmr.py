@@ -74,6 +74,26 @@ def _seed_everything(seed: int) -> None:
     torch.cuda.manual_seed_all(seed)
 
 
+def cpu_word_embeddings(emb, device):
+    """Заморожена матриця словникових ембедингів лишається в оперативній пам'яті (у XLM-R base це 768 МБ у fp32), а пошук рядків робиться на CPU.
+    Значення на виході ті самі, що й у `nn.Embedding` на GPU: пошук рядків без обчислень, лише копія вибраних рядків у VRAM.
+    Потрібно, щоб навчання вміщалось у 6 ГБ VRAM, з яких частину займає робочий стіл Windows. Матриця зберігається як звичайний атрибут, тож
+    `model.to(device)` її не переносить; викликати до `model.to(device)`."""
+    import torch
+
+    class CpuEmbedding(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.table = emb.weight.detach().cpu()
+            self.padding_idx = emb.padding_idx
+
+        def forward(self, input_ids):
+            rows = torch.nn.functional.embedding(input_ids.cpu(), self.table, self.padding_idx)
+            return rows.to(device, non_blocking=True)
+
+    return CpuEmbedding()
+
+
 def predict_proba(model, ids: list[list[int]], pad_id: int, device, batch_size: int = 128, amp: bool = False) -> np.ndarray:
     """P(клас 1) для кожної послідовності, у початковому порядку (всередині сортуємо за довжиною)."""
     import torch
@@ -95,7 +115,8 @@ def fine_tune(train_texts: list[str], y_train: np.ndarray, valid_texts: list[str
               eval_texts: dict[str, list[str]], *, seed: int, epochs: int = 3, lr: float = 2e-5, batch_size: int = 32,
               max_len: int = 128, warmup_frac: float = 0.06, weight_decay: float = 0.01, model_name: str = "xlm-roberta-base",
               device: str | None = None, fp16: bool = True, tokenizer=None, model_factory=None, log=print,
-              freeze_word_embeddings: bool = True, w_train: np.ndarray | None = None, w_valid: np.ndarray | None = None) -> dict:
+              freeze_word_embeddings: bool = True, w_train: np.ndarray | None = None, w_valid: np.ndarray | None = None,
+              words_on_cpu: bool = True) -> dict:
     """Дотренування з вибором епохи за валідаційним macro-F1 (слабкі мітки).
 
     Повертає {"valid_macro_f1", "best_epoch", "history", "probs": {назва: ймовірності з найкращої епохи}, ...}.
@@ -130,12 +151,16 @@ def fine_tune(train_texts: list[str], y_train: np.ndarray, valid_texts: list[str
             "share_truncated": float((len_tr >= max_len).mean()), "tokenize_seconds": round(time.time() - t0, 1)}
     log(f"  токенізація {info['tokenize_seconds']} с, медіана {info['tokens_median']:.0f} токенів, обрізано {info['share_truncated']:.1%}")
 
-    model = model_factory().to(dev)
+    model = model_factory()
+    info["n_params"] = int(sum(p.numel() for p in model.parameters()))
     if freeze_word_embeddings:
         model.get_input_embeddings().weight.requires_grad_(False)
+    info["words_on_cpu"] = bool(freeze_word_embeddings and dev.type == "cuda" and words_on_cpu)
+    if info["words_on_cpu"]:  # до model.to(dev), щоб матриця ніколи не потрапила у VRAM
+        model.set_input_embeddings(cpu_word_embeddings(model.get_input_embeddings(), dev))
+    model = model.to(dev)
     params = [p for p in model.parameters() if p.requires_grad]
     info["n_trainable_params"] = int(sum(p.numel() for p in params))
-    info["n_params"] = int(sum(p.numel() for p in model.parameters()))
     info["freeze_word_embeddings"] = bool(freeze_word_embeddings)
     opt = torch.optim.AdamW(params, lr=lr, weight_decay=weight_decay)
     steps_per_epoch = math.ceil(len(ids_tr) / batch_size)
