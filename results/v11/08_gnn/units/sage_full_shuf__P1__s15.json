@@ -1,0 +1,48 @@
+{
+ "model": "sage_full_shuf",
+ "protocol": "P1",
+ "seed": 15,
+ "shuffle_seed": 1015,
+ "rules": "v1.1",
+ "valid_macro_f1": 0.38799711296306905,
+ "splits": [
+  {
+   "fold": 0,
+   "valid_macro_f1": 0.38799711296306905,
+   "best_epoch": 1,
+   "history": [
+    {
+     "epoch": 1,
+     "train_loss": 0.6781250975198216,
+     "valid_macro_f1": 0.38799711296306905,
+     "seconds": 10.1
+    },
+    {
+     "epoch": 2,
+     "train_loss": 0.6606125690870814,
+     "valid_macro_f1": 0.38799711296306905,
+     "seconds": 11.3
+    },
+    {
+     "epoch": 3,
+     "train_loss": 0.6587972313993506,
+     "valid_macro_f1": 0.38799711296306905,
+     "seconds": 10.6
+    },
+    {
+     "epoch": 4,
+     "train_loss": 0.6549786436888907,
+     "valid_macro_f1": 0.38799711296306905,
+     "seconds": 10.6
+    },
+    {
+     "epoch": 5,
+     "train_loss": 0.6523760888311598,
+     "valid_macro_f1": 0.38799711296306905,
+     "seconds": 10.9
+    }
+   ]
+  }
+ ],
+ "seconds": 53.8
+}

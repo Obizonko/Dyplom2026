@@ -1,0 +1,54 @@
+{
+ "model": "hgt_full",
+ "protocol": "P1",
+ "seed": 1,
+ "shuffle_seed": null,
+ "rules": "v1.1",
+ "valid_macro_f1": 0.8875025633440259,
+ "splits": [
+  {
+   "fold": 0,
+   "valid_macro_f1": 0.8875025633440259,
+   "best_epoch": 2,
+   "history": [
+    {
+     "epoch": 1,
+     "train_loss": 0.37395079040692913,
+     "valid_macro_f1": 0.8650704749577252,
+     "seconds": 20.3
+    },
+    {
+     "epoch": 2,
+     "train_loss": 0.2646891177735395,
+     "valid_macro_f1": 0.8875025633440259,
+     "seconds": 21.2
+    },
+    {
+     "epoch": 3,
+     "train_loss": 0.23033218385858667,
+     "valid_macro_f1": 0.8837243631559657,
+     "seconds": 19.9
+    },
+    {
+     "epoch": 4,
+     "train_loss": 0.19888006274898848,
+     "valid_macro_f1": 0.8843562865103385,
+     "seconds": 19.0
+    },
+    {
+     "epoch": 5,
+     "train_loss": 0.18838440481987265,
+     "valid_macro_f1": 0.883435312357316,
+     "seconds": 22.6
+    },
+    {
+     "epoch": 6,
+     "train_loss": 0.16802303925053114,
+     "valid_macro_f1": 0.8796058576306034,
+     "seconds": 20.0
+    }
+   ]
+  }
+ ],
+ "seconds": 123.1
+}

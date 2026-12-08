@@ -1,0 +1,248 @@
+[
+ {
+  "check": "tfidf: macro-F1 P1 (усі 412) вище за мажоритарний",
+  "hard": true,
+  "passed": true,
+  "detail": "0.840 проти 0.391"
+ },
+ {
+  "check": "bge_lr: macro-F1 P1 (усі 412) вище за мажоритарний",
+  "hard": true,
+  "passed": true,
+  "detail": "0.798 проти 0.391"
+ },
+ {
+  "check": "lgbm_emb: macro-F1 P1 (усі 412) вище за мажоритарний",
+  "hard": true,
+  "passed": true,
+  "detail": "0.769 проти 0.391"
+ },
+ {
+  "check": "sage_full: macro-F1 P1 (усі 412) вище за мажоритарний",
+  "hard": true,
+  "passed": true,
+  "detail": "0.818 проти 0.391"
+ },
+ {
+  "check": "sage_nosem: macro-F1 P1 (усі 412) вище за мажоритарний",
+  "hard": true,
+  "passed": true,
+  "detail": "0.833 проти 0.391"
+ },
+ {
+  "check": "sage_sem975: macro-F1 P1 (усі 412) вище за мажоритарний",
+  "hard": true,
+  "passed": true,
+  "detail": "0.822 проти 0.391"
+ },
+ {
+  "check": "sage_sem990: macro-F1 P1 (усі 412) вище за мажоритарний",
+  "hard": true,
+  "passed": true,
+  "detail": "0.822 проти 0.391"
+ },
+ {
+  "check": "sage_nofwd: macro-F1 P1 (усі 412) вище за мажоритарний",
+  "hard": true,
+  "passed": true,
+  "detail": "0.829 проти 0.391"
+ },
+ {
+  "check": "sage_nocopub: macro-F1 P1 (усі 412) вище за мажоритарний",
+  "hard": true,
+  "passed": true,
+  "detail": "0.807 проти 0.391"
+ },
+ {
+  "check": "rgcn_full: macro-F1 P1 (усі 412) вище за мажоритарний",
+  "hard": true,
+  "passed": true,
+  "detail": "0.808 проти 0.391"
+ },
+ {
+  "check": "hgt_full: macro-F1 P1 (усі 412) вище за мажоритарний",
+  "hard": true,
+  "passed": true,
+  "detail": "0.809 проти 0.391"
+ },
+ {
+  "check": "gate_full: macro-F1 P1 (усі 412) вище за мажоритарний",
+  "hard": true,
+  "passed": true,
+  "detail": "0.814 проти 0.391"
+ },
+ {
+  "check": "gate_nosem: macro-F1 P1 (усі 412) вище за мажоритарний",
+  "hard": true,
+  "passed": true,
+  "detail": "0.817 проти 0.391"
+ },
+ {
+  "check": "concat_full: macro-F1 P1 (усі 412) вище за мажоритарний",
+  "hard": true,
+  "passed": true,
+  "detail": "0.814 проти 0.391"
+ },
+ {
+  "check": "stack_full: macro-F1 P1 (усі 412) вище за мажоритарний",
+  "hard": true,
+  "passed": true,
+  "detail": "0.818 проти 0.391"
+ },
+ {
+  "check": "bge_lr_shuf: перестановочний контроль (20 перестановок, квантилі 2,5-97,5%)",
+  "hard": true,
+  "passed": true,
+  "detail": "MCC середнє -0.018, [-0.101; 0.079], мін-макс [-0.101; 0.097], середнє |MCC| 0.039"
+ },
+ {
+  "check": "gate_full_shuf: перестановочний контроль (5 перестановок, мінімум-максимум (слабша, 11.2 п. 4))",
+  "hard": true,
+  "passed": true,
+  "detail": "MCC середнє -0.008, [-0.080; 0.063], мін-макс [-0.082; 0.066], середнє |MCC| 0.050"
+ },
+ {
+  "check": "lgbm_both_shuf: перестановочний контроль (20 перестановок, квантилі 2,5-97,5%)",
+  "hard": true,
+  "passed": true,
+  "detail": "MCC середнє -0.002, [-0.037; 0.035], мін-макс [-0.037; 0.066], середнє |MCC| 0.009"
+ },
+ {
+  "check": "lgbm_graph_shuf: перестановочний контроль (20 перестановок, квантилі 2,5-97,5%)",
+  "hard": true,
+  "passed": true,
+  "detail": "MCC середнє -0.005, [-0.078; 0.045], мін-макс [-0.091; 0.086], середнє |MCC| 0.014"
+ },
+ {
+  "check": "sage_full_shuf: перестановочний контроль (20 перестановок, квантилі 2,5-97,5%)",
+  "hard": true,
+  "passed": true,
+  "detail": "MCC середнє -0.036, [-0.126; 0.062], мін-макс [-0.129; 0.066], середнє |MCC| 0.049"
+ },
+ {
+  "check": "tfidf_shuf: перестановочний контроль (20 перестановок, квантилі 2,5-97,5%)",
+  "hard": true,
+  "passed": true,
+  "detail": "MCC середнє 0.004, [-0.060; 0.085], мін-макс [-0.065; 0.099], середнє |MCC| 0.043"
+ },
+ {
+  "check": "lgbm_graph: MCC на всіх 412 не вище 0,8 (поріг витоку)",
+  "hard": true,
+  "passed": true,
+  "detail": "0.686"
+ },
+ {
+  "check": "lgbm_graph_noprior: MCC на всіх 412 не вище 0,8 (поріг витоку)",
+  "hard": true,
+  "passed": true,
+  "detail": "0.684"
+ },
+ {
+  "check": "sage_notext: MCC на всіх 412 не вище 0,8 (поріг витоку)",
+  "hard": true,
+  "passed": true,
+  "detail": "0.682"
+ },
+ {
+  "check": "concat_full: розкид macro-F1 між seed (P1) не більше 0,03",
+  "hard": false,
+  "passed": true,
+  "detail": "sd 0.019, seed 5"
+ },
+ {
+  "check": "gate_full: розкид macro-F1 між seed (P1) не більше 0,03",
+  "hard": false,
+  "passed": true,
+  "detail": "sd 0.010, seed 5"
+ },
+ {
+  "check": "gate_nosem: розкид macro-F1 між seed (P1) не більше 0,03",
+  "hard": false,
+  "passed": true,
+  "detail": "sd 0.010, seed 3"
+ },
+ {
+  "check": "hgt_full: розкид macro-F1 між seed (P1) не більше 0,03",
+  "hard": false,
+  "passed": true,
+  "detail": "sd 0.002, seed 3"
+ },
+ {
+  "check": "lgbm_both: розкид macro-F1 між seed (P1) не більше 0,03",
+  "hard": false,
+  "passed": true,
+  "detail": "sd 0.011, seed 5"
+ },
+ {
+  "check": "lgbm_emb: розкид macro-F1 між seed (P1) не більше 0,03",
+  "hard": false,
+  "passed": true,
+  "detail": "sd 0.015, seed 5"
+ },
+ {
+  "check": "lgbm_graph: розкид macro-F1 між seed (P1) не більше 0,03",
+  "hard": false,
+  "passed": true,
+  "detail": "sd 0.001, seed 5"
+ },
+ {
+  "check": "lgbm_graph_noprior: розкид macro-F1 між seed (P1) не більше 0,03",
+  "hard": false,
+  "passed": true,
+  "detail": "sd 0.002, seed 5"
+ },
+ {
+  "check": "rgcn_full: розкид macro-F1 між seed (P1) не більше 0,03",
+  "hard": false,
+  "passed": true,
+  "detail": "sd 0.007, seed 3"
+ },
+ {
+  "check": "sage_full: розкид macro-F1 між seed (P1) не більше 0,03",
+  "hard": false,
+  "passed": true,
+  "detail": "sd 0.009, seed 5"
+ },
+ {
+  "check": "sage_nocopub: розкид macro-F1 між seed (P1) не більше 0,03",
+  "hard": false,
+  "passed": true,
+  "detail": "sd 0.016, seed 3"
+ },
+ {
+  "check": "sage_nofwd: розкид macro-F1 між seed (P1) не більше 0,03",
+  "hard": false,
+  "passed": true,
+  "detail": "sd 0.010, seed 3"
+ },
+ {
+  "check": "sage_nosem: розкид macro-F1 між seed (P1) не більше 0,03",
+  "hard": false,
+  "passed": true,
+  "detail": "sd 0.009, seed 5"
+ },
+ {
+  "check": "sage_notext: розкид macro-F1 між seed (P1) не більше 0,03",
+  "hard": false,
+  "passed": true,
+  "detail": "sd 0.003, seed 3"
+ },
+ {
+  "check": "sage_sem975: розкид macro-F1 між seed (P1) не більше 0,03",
+  "hard": false,
+  "passed": true,
+  "detail": "sd 0.007, seed 5"
+ },
+ {
+  "check": "sage_sem990: розкид macro-F1 між seed (P1) не більше 0,03",
+  "hard": false,
+  "passed": true,
+  "detail": "sd 0.019, seed 5"
+ },
+ {
+  "check": "stack_full: розкид macro-F1 між seed (P1) не більше 0,03",
+  "hard": false,
+  "passed": true,
+  "detail": "sd 0.007, seed 5"
+ }
+]

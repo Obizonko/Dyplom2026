@@ -1,0 +1,22 @@
+{
+ "H2": {
+  "p": 0.0999000999000999,
+  "threshold": 0.016666666666666666,
+  "rejected": false,
+  "pending": false,
+  "criterion_met": false
+ },
+ "H1": {
+  "p": 0.945054945054945,
+  "threshold": 0.025,
+  "rejected": false,
+  "pending": false,
+  "criterion_met": false
+ },
+ "H3": {
+  "p": 1.0,
+  "threshold": 0.05,
+  "rejected": false,
+  "pending": true
+ }
+}

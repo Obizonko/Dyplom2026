@@ -1,0 +1,32 @@
+{
+  "script": "scripts/s09_run.py",
+  "timestamp_utc": "2026-12-08T16:13:24+00:00",
+  "git_commit": "fc6c048c4e8fc408496a3ed7d6d7ec1051b5f768",
+  "git_dirty": true,
+  "params": {
+    "args": {
+      "emb_dir": "C:\\University\\Диплом\\data\\interim\\embeddings",
+      "splits_dir": "C:\\University\\Диплом\\splits",
+      "out": "results\\v11\\09_fusion",
+      "s08_dir": "C:\\University\\Диплом\\results\\v11\\08_gnn",
+      "variants": "gate_nosem",
+      "seeds": 3,
+      "epochs": 12,
+      "hidden": 128,
+      "batch_size": 512,
+      "arch": "auto",
+      "n_perm": 0,
+      "sanity": false,
+      "v11": true,
+      "fwd": "C:\\University\\Диплом\\data\\raw\\extracted\\parquet_set\\forward_edges.parquet"
+    },
+    "arch": "rgcn",
+    "seconds": 276
+  },
+  "versions": {
+    "python": "3.13.11",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.1"
+  }
+}

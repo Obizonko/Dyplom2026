@@ -1,0 +1,14 @@
+{
+ "model": "gate_full",
+ "n": 412,
+ "alpha_mean": 0.21830251812934875,
+ "alpha_std": 0.11068036407232285,
+ "alpha_min": 0.0018307752907276154,
+ "alpha_max": 0.6490949392318726,
+ "alpha_q05": 0.046355053409934045,
+ "alpha_q95": 0.3967601180076599,
+ "std_by_seed_mean_of_stds": 0.1467980444431305,
+ "n_seeds": 5,
+ "collapse_threshold": 0.05,
+ "gate_collapsed": false
+}

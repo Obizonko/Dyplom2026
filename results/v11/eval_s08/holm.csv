@@ -1,0 +1,4 @@
+hypothesis,p,threshold,rejected,pending
+H2,0.0999000999000999,0.016666666666666666,False,False
+H1,0.945054945054945,0.025,False,False
+H3,1.0,0.05,False,True

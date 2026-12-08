@@ -1,0 +1,94 @@
+{
+ "model": "gate_nosem",
+ "protocol": "P1",
+ "seed": 1,
+ "shuffle_seed": null,
+ "rules": "v1.1",
+ "arch": "rgcn",
+ "batch_size": 512,
+ "valid_macro_f1": 0.9004166612578157,
+ "splits": [
+  {
+   "fold": 0,
+   "valid_macro_f1": 0.9004166612578157,
+   "best_epoch": 8,
+   "history": [
+    {
+     "epoch": 1,
+     "train_loss": 0.40330980718135834,
+     "valid_macro_f1": 0.8516823174535925,
+     "seconds": 7.8
+    },
+    {
+     "epoch": 2,
+     "train_loss": 0.3078469503670931,
+     "valid_macro_f1": 0.8659622826264801,
+     "seconds": 7.9
+    },
+    {
+     "epoch": 3,
+     "train_loss": 0.26514649246301913,
+     "valid_macro_f1": 0.8710778743016463,
+     "seconds": 7.9
+    },
+    {
+     "epoch": 4,
+     "train_loss": 0.23144829764755237,
+     "valid_macro_f1": 0.8817153785328093,
+     "seconds": 7.8
+    },
+    {
+     "epoch": 5,
+     "train_loss": 0.20780658370090854,
+     "valid_macro_f1": 0.8948235889544699,
+     "seconds": 7.8
+    },
+    {
+     "epoch": 6,
+     "train_loss": 0.18955308902594778,
+     "valid_macro_f1": 0.8963446532020022,
+     "seconds": 8.0
+    },
+    {
+     "epoch": 7,
+     "train_loss": 0.1825881605553958,
+     "valid_macro_f1": 0.8975602278519226,
+     "seconds": 7.9
+    },
+    {
+     "epoch": 8,
+     "train_loss": 0.16500058744309676,
+     "valid_macro_f1": 0.9004166612578157,
+     "seconds": 8.0
+    },
+    {
+     "epoch": 9,
+     "train_loss": 0.1631195268386768,
+     "valid_macro_f1": 0.8926013113930392,
+     "seconds": 7.9
+    },
+    {
+     "epoch": 10,
+     "train_loss": 0.1529597288204564,
+     "valid_macro_f1": 0.8929858940222581,
+     "seconds": 8.0
+    },
+    {
+     "epoch": 11,
+     "train_loss": 0.1471614695361091,
+     "valid_macro_f1": 0.8930377679354294,
+     "seconds": 8.1
+    },
+    {
+     "epoch": 12,
+     "train_loss": 0.1379676823400789,
+     "valid_macro_f1": 0.8891506646856764,
+     "seconds": 7.9
+    }
+   ],
+   "alpha_mean": 0.1262359321117401,
+   "alpha_std": 0.12402720749378204
+  }
+ ],
+ "seconds": 96.1
+}

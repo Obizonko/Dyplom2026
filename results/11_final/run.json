@@ -1,0 +1,18 @@
+{
+  "script": "scripts/s11_final.py",
+  "timestamp_utc": "2026-12-08T16:16:30+00:00",
+  "git_commit": "fc6c048c4e8fc408496a3ed7d6d7ec1051b5f768",
+  "git_dirty": true,
+  "params": {
+    "best_model": "stack_full",
+    "n_errors": 30,
+    "n_fp_total": 61,
+    "n_fn_total": 12
+  },
+  "versions": {
+    "python": "3.13.11",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.1"
+  }
+}

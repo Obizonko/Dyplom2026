@@ -1,0 +1,33 @@
+{
+  "script": "scripts/s08_run.py",
+  "timestamp_utc": "2026-12-08T14:50:55+00:00",
+  "git_commit": "c939df8edaf46cbba5e0cd1992f1fc305a072d01",
+  "git_dirty": true,
+  "params": {
+    "args": {
+      "emb_dir": "C:\\University\\Диплом\\data\\interim\\embeddings",
+      "splits_dir": "C:\\University\\Диплом\\splits",
+      "out": "results\\v11\\08_gnn",
+      "protocols": "P1",
+      "seeds": 3,
+      "epochs": 12,
+      "hidden": 128,
+      "batch_size": 512,
+      "sanity": false,
+      "arch": "sage",
+      "variants": "rgcn_full,hgt_full",
+      "n_perm": 0,
+      "v11": true,
+      "fwd": "C:\\University\\Диплом\\data\\raw\\extracted\\parquet_set\\forward_edges.parquet"
+    },
+    "n_semantic_pairs": 177089,
+    "seconds": 1083,
+    "edges": "залежить від варіанта: sage|rgcn|hgt_* мають sem (між каналами), fwd, copub і pub; h2_* без copub"
+  },
+  "versions": {
+    "python": "3.13.11",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.1"
+  }
+}
