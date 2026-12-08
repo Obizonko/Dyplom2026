@@ -1,0 +1,10 @@
+{
+ "criterion_met_all_three_sizes": {
+  "B_без_мережі": true,
+  "C_без_мережі_і_форвардів": true,
+  "D_лише_share_in_network": false,
+  "all": true
+ },
+ "prereg": "11.5",
+ "exploratory": true
+}
