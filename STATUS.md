@@ -1,6 +1,6 @@
 # Статус виконання плану
 
-Оновлено: 28.11.2026 (преєстрація v1.1, перерахунок S6-S7 з вагами пулу на CPU); раніше 23.11.2026 (перехід на локальний ноутбук, швидкі S7, S8, прототип S12, попередній звіт); раніше 16.11.2026 (S4 і S5 виконано, преєстрація v1 зафіксована комітом 1d5fa0f; S6 Colab: код і ноутбук готові, чекаємо запуск). План: `plan/PLAN_vykonannya.md` (копія є і в Project «Dyplom»).
+Оновлено: 08.12.2026 (ноутбук з RTX 3060 6 ГБ: S8 іде, S10 виконано; преєстрація 1.2-1.5); раніше 28.11.2026 (преєстрація v1.1, перерахунок S6-S7 з вагами пулу на CPU); раніше 23.11.2026 (перехід на локальний ноутбук, швидкі S7, S8, прототип S12, попередній звіт); раніше 16.11.2026 (S4 і S5 виконано, преєстрація v1 зафіксована комітом 1d5fa0f; S6 Colab: код і ноутбук готові, чекаємо запуск). План: `plan/PLAN_vykonannya.md` (копія є і в Project «Dyplom»).
 
 ## Чекліст етапів
 
@@ -24,7 +24,9 @@
 | S6 і S7 за v1.1 | виконано: TF-IDF, bge-m3 + LogReg, LightGBM (4 моделі, 50 спроб Optuna, 5 seed) за P1-P3, 20 перестановок, кластерний бутстреп; 14 з 14 перевірок; H1 критерій не виконано | `reports/v11_s06_s07.md`, `results/v11/`, `src/narr/weights.py`, `scripts/v11_*.py` |
 | GPU-етапи (підготовлено) | S8 за v1.1 (GraphSAGE з абляціями для H2, R-GCN, HGT, co_publication, 5 seed, 20 перестановок) і XLM-R за v1.1; код перевірено на CPU в мінімальному режимі, очікує комп'ютера з NVIDIA | `plan/GPU_ETAPY.md`, `scripts/gpu_run.ps1` |
 | Сторінка прогресу | `python -I scripts/progress_page.py --watch 30`, відкрити `reports/progress.html` | `scripts/progress_page.py` |
-| S9-S14 | не розпочато | |
+| S10. Кластери, каскади, H3 (за v1.4 і v1.5) | виконано 08.12.2026: UMAP 15D + HDBSCAN (10, 25, 50), 17 ознак каскаду, LightGBM з CV за каналами. H3 формально виконано до Холма (PR-AUC 0,62-0,64 проти частки позитивних 0,32-0,36 за обома бутстрепами), але сигнал значною мірою від `share_in_network` і форвардів: без них PR-AUC 0,44-0,53, межі близькі до частки позитивних (розвідувально, v1.5) | `reports/10_cascades.md`, `results/10_cascades/`, `src/narr/cascades.py`, `scripts/s10_cascades.py`, `scripts/s10_sensitivity.py`, `scripts/s10_message_clusters.py`, `tests/test_cascades.py` |
+| S8 (v1.1, GPU), XLM-R, S9 | S8 запущено 08.12 (GraphSAGE, потім R-GCN і HGT), XLM-R і S9 після нього; код S9 і оцінки готовий, перенавчання на 32 прикладах пройдено | `scripts/gpu_run.ps1`, `scripts/s09_run.py`, `src/narr/fusion.py`, `scripts/v11_eval_s08.py`, `tests/test_fusion.py` |
+| S11-S14 | не розпочато | `scripts/s11_final.py`, `scripts/s11_figures.py` (чернетки), `reports/dlya_tekstu.md` (розділи 1-3) |
 
 ## Ключові знахідки
 
