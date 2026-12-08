@@ -8,6 +8,7 @@
 param(
     [ValidateSet("check", "s08", "xlmr", "all")] [string]$Stage = "check",
     [int]$Seeds = 5,
+    [int]$SeedsOther = 3,    # преєстрація 11.3: R-GCN і HGT по 3 seed
     [int]$XlmrSeeds = 3,
     [int]$XlmrPerm = 5,      # преєстрація 11.2: 5 перестановок замість 20
     [int]$XlmrP2Seeds = 1,   # преєстрація 11.2: P2 з одним seed
@@ -18,6 +19,7 @@ param(
 $ErrorActionPreference = "Stop"
 $py = ".venv\Scripts\python.exe"
 $env:PYTHONIOENCODING = "utf-8"
+$env:PYTHONUNBUFFERED = "1"
 New-Item -ItemType Directory -Force logs | Out-Null
 
 function Run-Step([string]$name, [string[]]$pyArgs, [string]$log, [int]$retries = 0) {
@@ -58,9 +60,12 @@ if ($Stage -in @("check", "all")) {
 if ($Stage -in @("s08", "all")) {
     # Пріоритет 1. GNN за v1.1: повна модель (семантика між каналами, форварди, co_publication, текст bge-m3) і абляції для H2;
     # R-GCN і HGT з текстом і без; 5 seed; P1. Перші 20 одиниць контролю: перемішані мітки для sage_full.
-    $variants = "sage_full,sage_nosem,sage_sem975,sage_sem990,sage_nofwd,sage_nocopub,sage_notext,rgcn_full,rgcn_notext,hgt_full,hgt_notext"
-    Run-Step "S8 v1.1: GNN, P1, $Seeds seed, 20 перестановок" @("scripts\s08_run.py", "--v11", "--variants", $variants, "--protocols", "P1",
+    $variants = "sage_full,sage_nosem,sage_sem975,sage_sem990,sage_nofwd,sage_nocopub,sage_notext"
+    Run-Step "S8 v1.1: GraphSAGE, P1, $Seeds seed, 20 перестановок" @("scripts\s08_run.py", "--v11", "--variants", $variants, "--protocols", "P1",
         "--seeds", "$Seeds", "--n-perm", "20", "--batch-size", "$GnnBatch", "--out", "results\v11\08_gnn") "logs\v11_s08.log" 5
+    # R-GCN і HGT (з текстом і без): 3 seed за 11.3; перестановки лише для першого варіанта першого запуску
+    Run-Step "S8 v1.1: R-GCN і HGT, P1, $SeedsOther seed" @("scripts\s08_run.py", "--v11", "--variants", "rgcn_full,rgcn_notext,hgt_full,hgt_notext", "--protocols", "P1",
+        "--seeds", "$SeedsOther", "--batch-size", "$GnnBatch", "--out", "results\v11\08_gnn") "logs\v11_s08_other.log" 5
 }
 
 if ($Stage -in @("xlmr", "all")) {
