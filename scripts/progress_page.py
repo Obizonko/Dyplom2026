@@ -25,7 +25,7 @@ JOBS = [
      "expect": {**{v: 5 for v in ("sage_full", "sage_nosem", "sage_sem975", "sage_sem990")}, **{v: 3 for v in ("sage_nofwd", "sage_nocopub", "sage_notext")},
                 **{v: 3 for v in ("rgcn_full", "hgt_full")}, "sage_full_shuf": 20}},
     {"id": "s09", "name": "S9: гейтований гібрид (v1.1, GPU)", "dir": "results/v11/09_fusion", "log": "logs/v11_s09.log",
-     "expect": {**{v: 5 for v in ("gate_full", "concat_full", "stack_full")}, **{v: 3 for v in ("gate_nosem", "gate_nofwd", "gate_nocopub", "gate_notext")}, "gate_full_shuf": 5}},
+     "expect": {**{v: 5 for v in ("gate_full", "concat_full", "stack_full")}, "gate_nosem": 3, "gate_full_shuf": 5}},
     {"id": "eval", "name": "Оцінка S6-S7 на золотих (v1.1)", "dir": "results/v11/eval", "log": None, "expect": {"run.json": 1}},
 ]
 LABELS = {"sage_full": "GraphSAGE, повна модель", "sage_nosem": "без семантичних ребер", "sage_sem975": "семантика, поріг 0,975",

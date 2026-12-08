@@ -74,10 +74,10 @@ if ($Stage -in @("s08", "all")) {
 
 if ($Stage -in @("s09", "all")) {
     # S9: гейтований гібрид (11.3), абляції по $SeedsAbl seed (11.6 п. 2). Архітектура GNN-гілки вибирається за валідацією S8 (--arch auto).
-    Run-Step "S9 sanity: перенавчання на 32 прикладах" @("scripts\s09_run.py", "--sanity", "--arch", "sage") "logs\gpu_s09_sanity.log"
+    if (-not (Test-Path "logs\gpu_s09_sanity.log")) { Run-Step "S9 sanity: перенавчання на 32 прикладах" @("scripts\s09_run.py", "--sanity", "--arch", "sage") "logs\gpu_s09_sanity.log" }
     Run-Step "S9: gate_full, concat_full, stack_full, 5 seed, 5 перестановок" @("scripts\s09_run.py", "--v11", "--variants", "gate_full,concat_full,stack_full",
         "--seeds", "$Seeds", "--n-perm", "5", "--batch-size", "$GnnBatch", "--out", "results\v11\09_fusion") "logs\v11_s09.log" 5
-    Run-Step "S9: абляції гейта, $SeedsAbl seed" @("scripts\s09_run.py", "--v11", "--variants", "gate_nosem,gate_nofwd,gate_nocopub,gate_notext",
+    Run-Step "S9: gate_nosem (розвідувальний H2), $SeedsAbl seed; абляції nofwd, nocopub, notext скасовано (11.8)" @("scripts\s09_run.py", "--v11", "--variants", "gate_nosem",
         "--seeds", "$SeedsAbl", "--batch-size", "$GnnBatch", "--out", "results\v11\09_fusion") "logs\v11_s09_abl.log" 5
 }
 
