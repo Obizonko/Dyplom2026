@@ -26,7 +26,6 @@ JOBS = [
                 **{v: 3 for v in ("rgcn_full", "hgt_full")}, "sage_full_shuf": 20}},
     {"id": "s09", "name": "S9: гейтований гібрид (v1.1, GPU)", "dir": "results/v11/09_fusion", "log": "logs/v11_s09.log",
      "expect": {**{v: 5 for v in ("gate_full", "concat_full", "stack_full")}, **{v: 3 for v in ("gate_nosem", "gate_nofwd", "gate_nocopub", "gate_notext")}, "gate_full_shuf": 5}},
-    {"id": "xlmr", "name": "XLM-R (v1.1, GPU)", "dir": "results/v11/06_text", "log": "logs/v11_xlmr.log", "expect": {"xlmr": 4, "xlmr_shuf": 5}},
     {"id": "eval", "name": "Оцінка S6-S7 на золотих (v1.1)", "dir": "results/v11/eval", "log": None, "expect": {"run.json": 1}},
 ]
 LABELS = {"sage_full": "GraphSAGE, повна модель", "sage_nosem": "без семантичних ребер", "sage_sem975": "семантика, поріг 0,975",
@@ -46,10 +45,10 @@ STAGES = [
     ("Критичний аналіз і преєстрація v1.1", "done", "reports/review_2026-11-24.md, коміт cca2100"),
     ("S6: TF-IDF і bge-m3 + LogReg за v1.1", "done", "reports/v11_s06_s07.md"),
     ("S7: LightGBM за v1.1", "done", "H1: критерій не виконано"),
-    ("S6: XLM-R", "todo", "GPU: scripts/gpu_run.ps1 -Stage xlmr, plan/GPU_ETAPY.md"),
-    ("S8: GNN з co_publication, H2", "active", "GPU: scripts/gpu_run.ps1 -Stage s08 (запущено 08.12)"),
+    ("S6: XLM-R", "skipped", "не запускається за рішенням користувача, преєстрація 11.7"),
+    ("S8: GNN з co_publication, H2", "done", "54 одиниці, H2: критерій не виконано (до Холма)"),
     ("LLM-компаратор zero-shot", "todo", "потрібне рішення щодо API"),
-    ("S9: гейтований гібрид і абляції", "todo", "код і тести готові, перенавчання на 32 прикладах пройдено; запуск після S8 і XLM-R"),
+    ("S9: гейтований гібрид і абляції", "active", "GPU: scripts/gpu_run.ps1 -Stage s09 (запущено 08.12 о 16:52)"),
     ("S10: кластери і каскади, H3", "done", "H3 формально виконано до Холма, сигнал від мережевих ознак: reports/10_cascades.md"),
     ("S11: зведені таблиці, розбір помилок", "todo", ""),
     ("S12: прототип на фінальних прогнозах", "partial", "є версія на швидкому режимі"),
@@ -124,7 +123,7 @@ def build():
     return {"jobs": jobs, "done": done_all, "total": total_all, "updated": datetime.now().strftime("%d.%m.%Y %H:%M:%S")}
 
 
-STATE_TXT = {"done": "готово", "active": "виконується", "partial": "частково", "todo": "попереду", "stalled": "немає руху понад 30 хв"}
+STATE_TXT = {"done": "готово", "active": "виконується", "partial": "частково", "todo": "попереду", "stalled": "немає руху понад 30 хв", "skipped": "пропущено"}
 
 
 def render(s, refresh):
@@ -179,7 +178,7 @@ h2 {{ font-size:1.05rem; margin:0 }}
 .summary strong {{ color:var(--fg) }}
 .pill {{ font-size:.75rem; letter-spacing:.03em; padding:2px 8px; border-radius:999px; border:1px solid currentColor; white-space:nowrap }}
 .pill.done {{ color:var(--ok) }} .pill.active {{ color:var(--accent) }} .pill.partial {{ color:var(--warn) }}
-.pill.todo {{ color:var(--todo) }} .pill.stalled {{ color:var(--bad) }}
+.pill.todo, .pill.skipped {{ color:var(--todo) }} .pill.stalled {{ color:var(--bad) }}
 .scroll {{ overflow-x:auto }}
 table {{ width:100%; border-collapse:collapse; font-size:.9rem }}
 th {{ text-align:left; color:var(--muted); font-weight:600; font-size:.75rem; letter-spacing:.04em; text-transform:uppercase; padding:4px 8px 4px 0 }}

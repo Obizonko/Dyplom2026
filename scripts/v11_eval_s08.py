@@ -46,6 +46,24 @@ def fmt(x, nd=3):
     return "" if x is None or (isinstance(x, float) and np.isnan(x)) else f"{x:.{nd}f}".replace(".", ",")
 
 
+def fast_metric(metric: str):
+    """macro-F1 або MCC за матрицею помилок (ті самі формули, що в v11_eval.metrics, без ROC-AUC і PR-AUC): у десятки разів швидше для бутстрепу."""
+    def f(y, p):
+        npos = y.sum()
+        if npos == 0 or npos == len(y):
+            return None
+        pred = p >= 0.5
+        pos = y == 1
+        tp = float((pred & pos).sum()); fp = float((pred & ~pos).sum()); fn = float((~pred & pos).sum()); tn = float((~pred & ~pos).sum())
+        if metric == "macro_f1":
+            f1p = 2 * tp / (2 * tp + fp + fn) if (2 * tp + fp + fn) else 0.0
+            f1n = 2 * tn / (2 * tn + fn + fp) if (2 * tn + fn + fp) else 0.0
+            return (f1p + f1n) / 2
+        den = np.sqrt((tp + fp) * (tp + fn) * (tn + fp) * (tn + fn))
+        return float((tp * tn - fp * fn) / den) if den > 0 else 0.0
+    return f
+
+
 def boot_vals(bt: "ve.Boot", fn, *arrays) -> dict:
     out = {}
     for kind, ids in bt.idx.items():
@@ -194,8 +212,12 @@ def main(argv=None) -> int:
         pa, pb = P(pr, a, keys), P(pr, b, keys)
         if pa is None or pb is None:
             return None
-        f = ve.safe(metric)
-        diff = lambda yy, xa, xb: (None if f(yy, xa) is None else f(yy, xa) - f(yy, xb))
+        f = fast_metric(metric)
+
+        def diff(yy, xa, xb):
+            fa = f(yy, xa)
+            return None if fa is None else fa - f(yy, xb)
+
         s = summarize(boot_vals(bt, diff, y, pa, pb))
         s.update({"protocol": pr, "slice": sl, "A": a, "B": b, "metric": metric, "diff": diff(y, pa, pb), "n": int(len(y))})
         s.update(mcnemar(y, pa, pb))
@@ -227,6 +249,8 @@ def main(argv=None) -> int:
     y = gg["y"].to_numpy()
     h1 = []
 
+    fast_f1 = fast_metric("macro_f1")
+
     def h1_rows(hyb, txt, tag):
         pa, pb = P("P1", hyb, keys), P("P1", txt, keys)
         if pa is None or pb is None:
@@ -238,7 +262,7 @@ def main(argv=None) -> int:
             def d_sub(yy, xa, xb, mm):
                 if yy[mm].sum() == 0 or yy[mm].sum() == mm.sum():
                     return None
-                return ve.metrics(yy[mm], xa[mm])["macro_f1"] - ve.metrics(yy[mm], xb[mm])["macro_f1"]
+                return fast_f1(yy[mm], xa[mm]) - fast_f1(yy[mm], xb[mm])
 
             si = summarize(boot_vals(bt, lambda yy, xa, xb, mm: d_sub(yy, xa, xb, mm), y, pa, pb, mi))
             se = summarize(boot_vals(bt, lambda yy, xa, xb, mm: d_sub(yy, xa, xb, mm), y, pa, pb, me))

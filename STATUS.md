@@ -25,7 +25,9 @@
 | GPU-етапи (підготовлено) | S8 за v1.1 (GraphSAGE з абляціями для H2, R-GCN, HGT, co_publication, 5 seed, 20 перестановок) і XLM-R за v1.1; код перевірено на CPU в мінімальному режимі, очікує комп'ютера з NVIDIA | `plan/GPU_ETAPY.md`, `scripts/gpu_run.ps1` |
 | Сторінка прогресу | `python -I scripts/progress_page.py --watch 30`, відкрити `reports/progress.html` | `scripts/progress_page.py` |
 | S10. Кластери, каскади, H3 (за v1.4 і v1.5) | виконано 08.12.2026: UMAP 15D + HDBSCAN (10, 25, 50), 17 ознак каскаду, LightGBM з CV за каналами. H3 формально виконано до Холма (PR-AUC 0,62-0,64 проти частки позитивних 0,32-0,36 за обома бутстрепами), але сигнал значною мірою від `share_in_network` і форвардів: без них PR-AUC 0,44-0,53, межі близькі до частки позитивних (розвідувально, v1.5) | `reports/10_cascades.md`, `results/10_cascades/`, `src/narr/cascades.py`, `scripts/s10_cascades.py`, `scripts/s10_sensitivity.py`, `scripts/s10_message_clusters.py`, `tests/test_cascades.py` |
-| S8 (v1.1, GPU), XLM-R, S9 | S8 запущено 08.12 (GraphSAGE, потім R-GCN і HGT), XLM-R і S9 після нього; код S9 і оцінки готовий, перенавчання на 32 прикладах пройдено | `scripts/gpu_run.ps1`, `scripts/s09_run.py`, `src/narr/fusion.py`, `scripts/v11_eval_s08.py`, `tests/test_fusion.py` |
+| S8 за v1.1 (GPU) | виконано 08.12.2026 (скорочено за 11.6): GraphSAGE з абляціями (H2), R-GCN, HGT, 20 перестановок; усі 34 перевірки пройдено. H2: критерій не виконано (до Холма), семантичні ребра не покращують. Гібриди з GNN не кращі за текст (H1 не виконано). Оцінка `results/v11/eval_interim_s09/` (проміжна, фінал після S9) | `scripts/s08_run.py`, `scripts/v11_eval_s08.py`, `results/v11/08_gnn/` |
+| XLM-R | не запускається за рішенням користувача (преєстрація 11.7) | |
+| S9 (гейтований гібрид, GPU) | запущено 08.12.2026 о 16:52, ~3 хв на одиницю; проміжно (3 seed) гейт не колапсував (std α 0,12), якість на рівні GraphSAGE | `scripts/s09_run.py`, `src/narr/fusion.py`, `scripts/s09_analysis.py`, `results/09_fusion_interim/` |
 | S11-S14 | не розпочато | `scripts/s11_final.py`, `scripts/s11_figures.py` (чернетки), `reports/dlya_tekstu.md` (розділи 1-3) |
 
 ## Ключові знахідки
