@@ -22,10 +22,10 @@ JOBS = [
      "expect": {"lgbm_graph": 15, "lgbm_graph_noprior": 15, "lgbm_emb": 15, "lgbm_both": 15, "lgbm_graph_shuf": 20, "lgbm_both_shuf": 20,
                 "lgbm_both_rewired": 1}},
     {"id": "s08", "name": "S8: GNN (v1.1, GPU)", "dir": "results/v11/08_gnn", "log": "logs/v11_s08.log",
-     "expect": {**{v: 5 for v in ("sage_full", "sage_nosem", "sage_sem975", "sage_sem990", "sage_nofwd", "sage_nocopub", "sage_notext")},
-                **{v: 3 for v in ("rgcn_full", "rgcn_notext", "hgt_full", "hgt_notext")}, "sage_full_shuf": 20}},
+     "expect": {**{v: 5 for v in ("sage_full", "sage_nosem", "sage_sem975", "sage_sem990")}, **{v: 3 for v in ("sage_nofwd", "sage_nocopub", "sage_notext")},
+                **{v: 3 for v in ("rgcn_full", "hgt_full")}, "sage_full_shuf": 20}},
     {"id": "s09", "name": "S9: гейтований гібрид (v1.1, GPU)", "dir": "results/v11/09_fusion", "log": "logs/v11_s09.log",
-     "expect": {**{v: 5 for v in ("gate_full", "gate_nosem", "gate_nofwd", "gate_nocopub", "gate_notext", "concat_full", "stack_full")}, "gate_full_shuf": 5}},
+     "expect": {**{v: 5 for v in ("gate_full", "concat_full", "stack_full")}, **{v: 3 for v in ("gate_nosem", "gate_nofwd", "gate_nocopub", "gate_notext")}, "gate_full_shuf": 5}},
     {"id": "xlmr", "name": "XLM-R (v1.1, GPU)", "dir": "results/v11/06_text", "log": "logs/v11_xlmr.log", "expect": {"xlmr": 4, "xlmr_shuf": 5}},
     {"id": "eval", "name": "Оцінка S6-S7 на золотих (v1.1)", "dir": "results/v11/eval", "log": None, "expect": {"run.json": 1}},
 ]

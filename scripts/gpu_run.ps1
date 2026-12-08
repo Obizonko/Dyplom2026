@@ -2,13 +2,15 @@
 # Запуск з кореня репозиторію (PowerShell):
 #   powershell -ExecutionPolicy Bypass -File scripts\gpu_run.ps1 -Stage check
 #   powershell -ExecutionPolicy Bypass -File scripts\gpu_run.ps1 -Stage s08
+#   powershell -ExecutionPolicy Bypass -File scripts\gpu_run.ps1 -Stage s09
 #   powershell -ExecutionPolicy Bypass -File scripts\gpu_run.ps1 -Stage xlmr
 #   powershell -ExecutionPolicy Bypass -File scripts\gpu_run.ps1 -Stage all
 # Кожен етап можна переривати і запускати знову: готові одиниці (results/.../units/*.json) пропускаються.
 param(
-    [ValidateSet("check", "s08", "xlmr", "all")] [string]$Stage = "check",
+    [ValidateSet("check", "s08", "s09", "xlmr", "all")] [string]$Stage = "check",
     [int]$Seeds = 5,
     [int]$SeedsOther = 3,    # преєстрація 11.3: R-GCN і HGT по 3 seed
+    [int]$SeedsAbl = 3,      # преєстрація 11.6: абляції S8 (nofwd, nocopub, notext) і S9 по 3 seed
     [int]$XlmrSeeds = 3,
     [int]$XlmrPerm = 5,      # преєстрація 11.2: 5 перестановок замість 20
     [int]$XlmrP2Seeds = 1,   # преєстрація 11.2: P2 з одним seed
@@ -58,14 +60,25 @@ if ($Stage -in @("check", "all")) {
 }
 
 if ($Stage -in @("s08", "all")) {
-    # Пріоритет 1. GNN за v1.1: повна модель (семантика між каналами, форварди, co_publication, текст bge-m3) і абляції для H2;
-    # R-GCN і HGT з текстом і без; 5 seed; P1. Перші 20 одиниць контролю: перемішані мітки для sage_full.
-    $variants = "sage_full,sage_nosem,sage_sem975,sage_sem990,sage_nofwd,sage_nocopub,sage_notext"
-    Run-Step "S8 v1.1: GraphSAGE, P1, $Seeds seed, 20 перестановок" @("scripts\s08_run.py", "--v11", "--variants", $variants, "--protocols", "P1",
+    # Пріоритет 1. GNN за v1.1 з абляціями для H2; скорочення за преєстрацією 11.6.
+    # Крок 1: повна модель, 20 перестановок і H2 (nosem, sem975, sem990) по $Seeds seed. Готові одиниці пропускаються.
+    Run-Step "S8 v1.1: GraphSAGE (повна модель, H2), P1, $Seeds seed, 20 перестановок" @("scripts\s08_run.py", "--v11", "--variants", "sage_full,sage_nosem,sage_sem975,sage_sem990", "--protocols", "P1",
         "--seeds", "$Seeds", "--n-perm", "20", "--batch-size", "$GnnBatch", "--out", "results\v11\08_gnn") "logs\v11_s08.log" 5
-    # R-GCN і HGT (з текстом і без): 3 seed за 11.3; перестановки лише для першого варіанта першого запуску
-    Run-Step "S8 v1.1: R-GCN і HGT, P1, $SeedsOther seed" @("scripts\s08_run.py", "--v11", "--variants", "rgcn_full,rgcn_notext,hgt_full,hgt_notext", "--protocols", "P1",
+    # Крок 2 (11.6 п. 1б): абляції без форвардів, без co_publication, без тексту по $SeedsAbl seed
+    Run-Step "S8 v1.1: абляції GraphSAGE, P1, $SeedsAbl seed" @("scripts\s08_run.py", "--v11", "--variants", "sage_nofwd,sage_nocopub,sage_notext", "--protocols", "P1",
+        "--seeds", "$SeedsAbl", "--batch-size", "$GnnBatch", "--out", "results\v11\08_gnn") "logs\v11_s08_abl.log" 5
+    # Крок 3: R-GCN і HGT лише повні моделі (11.6 п. 1а), 3 seed за 11.3
+    Run-Step "S8 v1.1: R-GCN і HGT, P1, $SeedsOther seed" @("scripts\s08_run.py", "--v11", "--variants", "rgcn_full,hgt_full", "--protocols", "P1",
         "--seeds", "$SeedsOther", "--batch-size", "$GnnBatch", "--out", "results\v11\08_gnn") "logs\v11_s08_other.log" 5
+}
+
+if ($Stage -in @("s09", "all")) {
+    # S9: гейтований гібрид (11.3), абляції по $SeedsAbl seed (11.6 п. 2). Архітектура GNN-гілки вибирається за валідацією S8 (--arch auto).
+    Run-Step "S9 sanity: перенавчання на 32 прикладах" @("scripts\s09_run.py", "--sanity", "--arch", "sage") "logs\gpu_s09_sanity.log"
+    Run-Step "S9: gate_full, concat_full, stack_full, 5 seed, 5 перестановок" @("scripts\s09_run.py", "--v11", "--variants", "gate_full,concat_full,stack_full",
+        "--seeds", "$Seeds", "--n-perm", "5", "--batch-size", "$GnnBatch", "--out", "results\v11\09_fusion") "logs\v11_s09.log" 5
+    Run-Step "S9: абляції гейта, $SeedsAbl seed" @("scripts\s09_run.py", "--v11", "--variants", "gate_nosem,gate_nofwd,gate_nocopub,gate_notext",
+        "--seeds", "$SeedsAbl", "--batch-size", "$GnnBatch", "--out", "results\v11\09_fusion") "logs\v11_s09_abl.log" 5
 }
 
 if ($Stage -in @("xlmr", "all")) {
